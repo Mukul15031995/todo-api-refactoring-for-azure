@@ -1,8 +1,7 @@
 # Solution Documentation
 
-**Candidate Name:** [Your Name]  
-**Completion Date:** [Date]
-
+**Candidate Name:** Mukul M. Londhe
+**Completion Date:** o7/o7/2026
 ---
 
 ## Problems Identified
@@ -14,7 +13,12 @@ _Describe the issues you found in the original implementation. Consider aspects 
 - Performance concerns
 - Testing gaps
 
-[Your analysis here]
+- Business logic and data access were tightly coupled.
+- No Repository pattern or proper layered architecture.
+- Dependency Injection was not fully utilized.
+- Limited unit test coverage.
+- Code was difficult to maintain and extend.
+- Exception handling and validation could be improved.
 
 ---
 
@@ -26,7 +30,12 @@ _Explain the architecture you chose and why. Consider:_
 - Technology choices
 - Separation of concerns
 
-[Your decisions here]
+
+- Implemented Repository Pattern to separate data access.
+- Added a Service layer for business logic.
+- Used Dependency Injection for loose coupling.
+- Used DTOs for Create and Update operations.
+- Added unit tests using xUnit and Moq.
 
 ---
 
@@ -37,28 +46,42 @@ _Discuss compromises you made and the reasoning behind them. Consider:_
 - What did you defer or simplify?
 - What alternatives did you consider?
 
-[Your trade-offs here]
+
+Prioritized:
+- Clean architecture
+- Maintainability
+- Unit testing
+- Separation of concerns
+
+Deferred:
+- FluentValidation
+- Serilog
+- AutoMapper
+- Authentication
+- Integration tests
+- Docker support
 
 ---
 
 ## How to Run
 
 ### Prerequisites
-[List required software, versions, etc.]
+- .NET 8 SDK
 
 ### Build
 ```bash
-# Add your build commands
+dotnet restore
+dotnet build
 ```
 
 ### Run
 ```bash
-# Add your run commands
+dotnet run --project TodoApi
 ```
 
 ### Test
 ```bash
-# Add your test commands
+dotnet test
 ```
 
 ---
@@ -69,34 +92,69 @@ _Discuss compromises you made and the reasoning behind them. Consider:_
 
 #### Create TODO
 ```
-Method: [HTTP method]
-URL: [endpoint]
-Request Body: [example]
-Response: [example]
+Method: POST
+URL: /api/todo
+
+Request Body:
+{
+  "title": "Complete Assignment",
+  "description": "Finish the TODO API",
+  "isCompleted": false
+}
+
+Response:
+201 Created
+{
+  "id": 1,
+  "title": "Complete Assignment",
+  "description": "Finish the TODO API",
+  "isCompleted": false,
+  "createdAt": "2026-07-07T10:00:00Z"
+}
 ```
 
 #### Get TODO(s)
 ```
-Method: [HTTP method]
-URL: [endpoint]
-Request: [example]
-Response: [example]
+Method: GET
+URL: /api/todo
+
+Response:
+200 OK
+[
+  {
+    "id": 1,
+    "title": "Complete Assignment",
+    "description": "Finish the TODO API",
+    "isCompleted": false,
+    "createdAt": "2026-07-07T10:00:00Z"
+  }
+]
 ```
 
 #### Update TODO
 ```
-Method: [HTTP method]
-URL: [endpoint]
-Request Body: [example]
-Response: [example]
+Method: PUT
+URL: /api/todo/{id}
+
+Request Body:
+{
+  "title": "Updated Assignment",
+  "description": "Updated Description",
+  "isCompleted": true
+}
+
+Response:
+204 No Content
 ```
 
 #### Delete TODO
 ```
-Method: [HTTP method]
-URL: [endpoint]
-Request: [example]
-Response: [example]
+Method: DELETE
+URL: /api/todo/{id}
+
+Response:
+204 No Content
+```
 ```
 
 ---
@@ -110,4 +168,9 @@ _What would you do if you had more time? Consider:_
 - Better documentation
 - Deployment considerations
 
-[Your ideas here]
+
+- Add AutoMapper
+- Add JWT Authentication
+- Add Integration Tests
+- Add Docker support
+- Add CI/CD pipeline
